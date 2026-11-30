@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState, useRef, useMemo } from 'react';
-import { ArrowLeft, FileText, AlignLeft, X, Share2, Star, EyeOff, ChevronUp, ChevronDown, Calendar, User, ExternalLink, RefreshCw, Bookmark, List, FastForward, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, FileText, Share2, Star, ChevronUp, ChevronDown } from 'lucide-react';
 import { Article, FullArticleContent } from '../types';
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
 import { useRss } from '../context/RssContext';
@@ -17,7 +17,6 @@ import { Readability } from '@mozilla/readability';
 import { fetchWithProxy } from '../utils/proxy';
 import { contentFetcher } from '../utils/contentFetcher';
 import { extractBestImage, extractYouTubeThumbnail } from '../services/rssParser';
-import { getArticleEvidenza } from '../utils/articleUtils';
 
 interface ArticleReaderProps {
   key?: React.Key;
@@ -897,7 +896,7 @@ export const ArticleReader = React.memo(function ArticleReader({ article, onClos
                   <div 
                     ref={contentRef}
                     onClick={handleContentClick}
-                    className={`prose ${getProseSize()} prose-invert max-w-4xl mx-auto overflow-hidden leading-[1.75] text-gray-200 font-serif
+                    className={`prose ${getProseSize()} prose-invert max-w-4xl mx-auto overflow-hidden leading-[1.75] text-gray-200 font-sans
                       prose-img:rounded-xl prose-img:max-h-[90vh] prose-img:object-contain prose-img:h-auto prose-img:mx-auto prose-img:max-w-full prose-img:my-10 prose-img:shadow-xl
                       prose-video:w-full prose-video:rounded-xl prose-video:my-8
                       [&_iframe]:w-full [&_iframe]:aspect-video [&_iframe]:rounded-2xl [&_iframe]:border-0 [&_iframe]:my-10 [&_iframe]:shadow-2xl

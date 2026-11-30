@@ -1,12 +1,11 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { motion, useMotionValue, useTransform, PanInfo, animate, useReducedMotion, useAnimation } from 'framer-motion';
+import { motion, useMotionValue, useTransform, PanInfo, useReducedMotion, useAnimation } from 'framer-motion';
 import { format, isToday } from 'date-fns';
-import { Trash2, FileText, Star } from 'lucide-react';
+import { Trash2, Star } from 'lucide-react';
 import he from 'he';
 import DOMPurify from 'dompurify';
 import { Article, Settings } from '../types';
 import { useInView } from 'react-intersection-observer';
-import { contentFetcher } from '../utils/contentFetcher';
 import { CachedImage } from './CachedImage';
 import { cn, getSafeUrl } from '../lib/utils';
 import { extractArticleImages } from './RotatingImageCarousel';

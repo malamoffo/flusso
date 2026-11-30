@@ -1,10 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Outfit", sans-serif;
   --font-serif: "Libre Baskerville", serif;
 }
 
@@ -134,15 +133,6 @@
   }
 }
 
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
-}
-.animate-marquee {
-  display: inline-block;
-  animation: marquee 15s linear infinite;
-}
-
 /* Off-screen canvas layout & paint optimization */
 .card-optimize {
   content-visibility: auto;
@@ -156,36 +146,3 @@
 * {
   -webkit-tap-highlight-color: transparent !important;
 }
-
-/* ==========================================================================
-   EXPERIMENTAL RETRO STYLES (APPLE II & COMMODORE 64)
-   ========================================================================== */
-
-/* Scanline and CRT Glow Effects */
-body.retro-c64::after {
-  content: " ";
-  display: block;
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%);
-  background-size: 100% 4px;
-  z-index: 999999;
-  pointer-events: none;
-  opacity: 0.6;
-}
-
-@keyframes crt-glow {
-  0% { opacity: 0.99; }
-  50% { opacity: 1; }
-  100% { opacity: 0.99; }
-}
-
-
-
-
-
-
-

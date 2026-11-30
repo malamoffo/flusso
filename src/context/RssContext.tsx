@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback, useMemo, useRef } from 'react';
 import { db } from '../services/db';
 import { rssService } from '../services/rssService';
-import { Feed, Article, Settings, Subreddit, RedditPost } from '../types';
-import { storage, defaultSettings } from '../services/storage';
+import { Feed, Article, RedditPost } from '../types';
+import { storage } from '../services/storage';
 import { useSettings } from './SettingsContext';
 import { useReddit } from './RedditContext';
 import packageJson from '../../package.json';
@@ -10,7 +10,6 @@ import { Capacitor } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 import { BackgroundPlugin } from '../plugins/BackgroundPlugin';
 import DataWorker from '../workers/dataProcessor.worker.ts?worker';
-import { contentFetcher } from '../utils/contentFetcher';
 import { generateMockDataIfNeeded } from '../utils/mockDataGenerator';
 import { isNative } from '../utils/platform';
 

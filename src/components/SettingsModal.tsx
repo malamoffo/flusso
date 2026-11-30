@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
-import { X, Moon, Sun, Monitor, Image as ImageIcon, LayoutList, Maximize, Type, Plus, Trash2, Edit2, AlertCircle, Save, ArrowLeft, ChevronDown, ChevronUp, GitPullRequest, Info, ExternalLink, RefreshCw, ShieldCheck, Download, CheckCircle2, FileText, Upload, MessageSquare, Settings, Search, Palette, ChevronRight, FlaskConical, Calendar, Terminal, Database, Code } from 'lucide-react';
+import { X, LayoutList, Plus, Trash2, AlertCircle, ArrowLeft, ChevronDown, ChevronUp, GitPullRequest, Info, ExternalLink, RefreshCw, ShieldCheck, Download, CheckCircle2, FileText, Upload, MessageSquare, Search, Calendar, Terminal, Database, Code } from 'lucide-react';
 import { useRss } from '../context/RssContext';
 import { useSettings } from '../context/SettingsContext';
 import { useReddit } from '../context/RedditContext';
 import { fetchWithProxy } from '../utils/proxy';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn, getHostname } from '../lib/utils';
-import { SwipeAction, Theme, FontSize, Article, Feed } from '../types';
+import { Article, Feed } from '../types';
 import { createLazyView, ModalFallback } from '../lib/lazyLoader';
-import packageJson from '../../package.json';
 import { CachedImage } from './CachedImage';
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
@@ -253,9 +252,6 @@ export const SettingsModal = React.memo(function SettingsModal({
     setXmlError(null);
     setXmlSearchQuery('');
   }, [selectedFeedId]);
-
-  const handleThemeChange = (theme: Theme) => updateSettings({ theme });
-  const handleFontSizeChange = (fontSize: FontSize) => updateSettings({ fontSize });
 
   const saveEdit = async (feedId: string) => {
     await updateFeed(feedId, { title: editTitle, feedUrl: editUrl });

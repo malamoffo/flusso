@@ -1,0 +1,58 @@
+{
+  "rss_parsing": {
+    "durationMs": 228.7446930000001,
+    "itemsProcessed": 100
+  },
+  "merge": {
+    "durationMs": 3.2660940000000664,
+    "itemsProcessed": 6000
+  },
+  "deduplication_1000": {
+    "durationMs": 0.46598100000005616,
+    "itemsProcessed": 1000
+  },
+  "sorting_1000": {
+    "durationMs": 0.47702000000003864,
+    "itemsProcessed": 1000
+  },
+  "filtering_1000": {
+    "durationMs": 0.2991990000000442,
+    "itemsProcessed": 1000
+  },
+  "deduplication_5000": {
+    "durationMs": 2.904072000000042,
+    "itemsProcessed": 5000
+  },
+  "deduplication": {
+    "durationMs": 2.904072000000042,
+    "itemsProcessed": 5000
+  },
+  "sorting_5000": {
+    "durationMs": 0.649740999999949,
+    "itemsProcessed": 5000
+  },
+  "sorting": {
+    "durationMs": 0.649740999999949,
+    "itemsProcessed": 5000
+  },
+  "filtering_5000": {
+    "durationMs": 1.0078229999999166,
+    "itemsProcessed": 5000
+  },
+  "filtering": {
+    "durationMs": 1.0078229999999166,
+    "itemsProcessed": 5000
+  },
+  "deduplication_20000": {
+    "durationMs": 10.896714999999858,
+    "itemsProcessed": 20000
+  },
+  "sorting_20000": {
+    "durationMs": 1.4726740000000973,
+    "itemsProcessed": 20000
+  },
+  "filtering_20000": {
+    "durationMs": 5.681338000000096,
+    "itemsProcessed": 20000
+  }
+}
