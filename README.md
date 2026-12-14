@@ -8,6 +8,14 @@
 
 ---
 
+## 📸 Screenshots
+
+| Inbox | Article Reader | Reddit | Subscriptions |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/inbox.png" alt="Flusso Inbox Feed" width="210" /> | <img src="docs/screenshots/reader.png" alt="Flusso Article Reader" width="210" /> | <img src="docs/screenshots/reddit.png" alt="Flusso Reddit Feed" width="210" /> | <img src="docs/screenshots/settings.png" alt="Flusso Subscriptions & Settings" width="210" /> |
+
+---
+
 ## ✨ Features
 
 ### 🧭 Clean 4-Section Architecture

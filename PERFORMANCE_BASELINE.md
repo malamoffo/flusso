@@ -6,36 +6,38 @@ This document establishes the official performance baseline for the Flusso clien
 
 ## 💾 1. Bundle Size Baseline
 
-The following baseline is derived from the production build of Flusso on **July 15, 2026**:
+The following baseline is derived from the production build of Flusso on **December 14, 2026** (Vite 8 / Rolldown, React 19):
 
 | Metric | Raw Size | Gzip Size | Brotli Size | Description |
 | :--- | :---: | :---: | :---: | :--- |
-| **Initial Bundle Total** | **1.06 MB** | **323.24 KB** | **272.99 KB** | Critical chunks needed on page load |
-| **All Assets Total** | **1.21 MB** | **360.84 KB** | **305.67 KB** | Full application package size |
+| **Initial Bundle Total** | **1.27 MB** | **385.57 KB** | **326.42 KB** | Critical chunks needed on page load |
+| **All Assets Total** | **1.39 MB** | **420.85 KB** | **357.24 KB** | Full compiled JS/CSS application package size |
 
 ### ⚡ Critical Initial Chunks
 
-These chunks are rendered in the HTML `<head>` on initial load:
-- `react-vendor`: React runtime core.
-- `utils-vendor`: Core utility libraries (DOMPurify, Readability, Dexie).
-- `ui-vendor`: Animation and icons (Framer Motion, Lucide).
-- `index.css`: Global styles (Tailwind v4).
-- `storage-CEDtGFKx.js`: Dexie local database layer.
-- `index.js`: Primary app logic & state managers.
+These chunks are rendered or preloaded in `dist/index.html` on initial load (all individual chunks remain well below the **200 KB Gzip** limit, with the largest chunk at **140.74 KB Gzip**):
+- `react-vendor-*.js`: React 19 runtime core (140.74 KB Gzip).
+- `ui-vendor-*.js`: Animation and icons (Framer Motion, Lucide React — 59.24 KB Gzip).
+- `utils-vendor-*.js`: Core utility libraries (DOMPurify, Readability, Dexie, date-fns — 57.54 KB Gzip).
+- `storage-*.js`: Dexie local database & persistence layer (46.16 KB Gzip).
+- `index-*.js`: Primary app shell & context providers (40.77 KB Gzip).
+- `index-*.css`: Global styles (Tailwind CSS v4 — 16.33 KB Gzip).
+- `preload-helper-*.js`, `utils-*.js`, `dist-*.js`, `rolldown-runtime-*.js`: Shared helpers & Vite/Rolldown modulepreload runtime (~24.81 KB Gzip combined).
 
 ---
 
 ## ⏱️ 2. Execution Performance Baseline
 
-These deterministic benchmarks are executed locally (using standard mocked fixtures, ensuring zero network dependence and high reproducibility) on `ubuntu-latest` CI runners:
+These deterministic benchmarks are executed locally (using standard mocked fixtures in JSDOM, ensuring zero network dependence and high reproducibility) via `npx vitest run src/benchmarks/performance.test.ts` and `node scripts/perf-metrics.js`:
 
 | Benchmark Operation | Dataset Size | Baseline Duration |
 | :--- | :---: | :---: |
-| **RSS XML Parsing** | 100 feed items | **~185.50 ms** |
-| **Deduplication** | 5,000 articles (30% duplicates) | **~1.46 ms** |
-| **Filtering** | 5,000 articles | **~1.00 ms** |
-| **Sorting** | 5,000 articles | **~0.34 ms** |
-| **Merge (Binary Search)** | 5,000 existing + 1,000 incoming items | **~3.06 ms** |
+| **RSS XML Parsing** | 100 feed items | **~134.85 ms** |
+| **Deduplication** | 5,000 articles (30% duplicates) | **~1.92 ms** |
+| **Filtering** | 5,000 articles | **~1.89 ms** |
+| **Sorting** | 5,000 articles | **~0.74 ms** |
+| **Merge (Binary Search)** | 5,000 existing + 1,000 incoming items | **~2.27 ms** |
+| **Scale Stress (20k Deduplication / Filtering / Sorting)** | 20,000 articles | **~8.81 ms / ~12.30 ms / ~1.21 ms** |
 
 ---
 
