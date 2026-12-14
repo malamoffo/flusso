@@ -61,6 +61,7 @@
   },
   "overrides": {
     "tar": "^8.1.8",
-    "postcss-selector-parser": "^6.1.6"
+    "postcss-selector-parser": "^6.1.6",
+    "node-html-parser": "^9.0.22"
   }
 }

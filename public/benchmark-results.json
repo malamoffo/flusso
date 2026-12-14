@@ -1,58 +1,58 @@
 {
   "rss_parsing": {
-    "durationMs": 157.7018619999999,
+    "durationMs": 153.6074299999998,
     "itemsProcessed": 100
   },
   "merge": {
-    "durationMs": 3.2334319999999934,
+    "durationMs": 2.389925999999832,
     "itemsProcessed": 6000
   },
   "deduplication_1000": {
-    "durationMs": 0.3777979999999843,
+    "durationMs": 0.48596699999984594,
     "itemsProcessed": 1000
   },
   "sorting_1000": {
-    "durationMs": 0.1634719999999561,
+    "durationMs": 0.17464399999994384,
     "itemsProcessed": 1000
   },
   "filtering_1000": {
-    "durationMs": 0.1928210000000945,
+    "durationMs": 0.22304299999996147,
     "itemsProcessed": 1000
   },
   "deduplication_5000": {
-    "durationMs": 1.3188259999999445,
+    "durationMs": 1.528325999999879,
     "itemsProcessed": 5000
   },
   "deduplication": {
-    "durationMs": 1.3188259999999445,
+    "durationMs": 1.528325999999879,
     "itemsProcessed": 5000
   },
   "sorting_5000": {
-    "durationMs": 0.5978620000000774,
+    "durationMs": 0.5766289999999117,
     "itemsProcessed": 5000
   },
   "sorting": {
-    "durationMs": 0.5978620000000774,
+    "durationMs": 0.5766289999999117,
     "itemsProcessed": 5000
   },
   "filtering_5000": {
-    "durationMs": 0.9974070000000665,
+    "durationMs": 1.1470959999999195,
     "itemsProcessed": 5000
   },
   "filtering": {
-    "durationMs": 0.9974070000000665,
+    "durationMs": 1.1470959999999195,
     "itemsProcessed": 5000
   },
   "deduplication_20000": {
-    "durationMs": 8.713519000000133,
+    "durationMs": 8.42804000000001,
     "itemsProcessed": 20000
   },
   "sorting_20000": {
-    "durationMs": 1.0927040000001398,
+    "durationMs": 1.1402909999999338,
     "itemsProcessed": 20000
   },
   "filtering_20000": {
-    "durationMs": 5.861053999999967,
+    "durationMs": 5.302492000000029,
     "itemsProcessed": 20000
   }
 }
